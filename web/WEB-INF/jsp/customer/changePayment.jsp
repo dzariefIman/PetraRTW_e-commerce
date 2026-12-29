@@ -26,10 +26,10 @@
             <input type="hidden" name="action" value="confirm_change_payment">
             <input type="hidden" name="order_num" value="<%= summary.getOrderNum() %>">
             <div class="payment-options">
-                <div class="payment-option">
+                <label class="payment-option">
                     <input type="radio" name="payment_method" value="FPX" id="fpx" required<%= "FPX".equals(currentMethod) ? " checked" : "" %>>
-                    <label for="fpx">FPX Online Banking</label>
-                </div>
+                    <span>FPX Online Banking</span>
+                </label>
                 <div id="fpxBankSection" style="display:none;margin:10px 0 10px 30px;">
                     <label for="bank" style="font-size:13px;font-weight:600;margin-bottom:6px;display:block;">Select Your Bank</label>
                     <select name="bank" id="bank" class="form-input" style="max-width:300px;">
@@ -46,14 +46,14 @@
                         <option value="AGROBANK">Agrobank</option>
                     </select>
                 </div>
-                <div class="payment-option">
+                <label class="payment-option">
                     <input type="radio" name="payment_method" value="DEBIT" id="debit"<%= "DEBIT".equals(currentMethod) ? " checked" : "" %>>
-                    <label for="debit">Debit Card</label>
-                </div>
-                <div class="payment-option">
+                    <span>Debit Card</span>
+                </label>
+                <label class="payment-option">
                     <input type="radio" name="payment_method" value="CREDIT" id="credit"<%= "CREDIT".equals(currentMethod) ? " checked" : "" %>>
-                    <label for="credit">Credit Card</label>
-                </div>
+                    <span>Credit Card</span>
+                </label>
             </div>
             <div class="form-actions mt-20">
                 <a href="<%= ctx %>/purchases/detail?order=<%= summary.getOrderNum() %>" class="btn btn-cancel">Back to Order</a>

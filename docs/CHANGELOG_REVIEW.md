@@ -96,3 +96,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass** |
 | **Screenshots** | Optional: EX-01-after.png (payment declined message after using 4000 0000 0000 0002) |
 | **SRS/SDD impact** | None. |
+
+---
+
+## CR-05 – Payment option can only be clicked on the text
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-05 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Make Payment (choose payment method at Checkout, and on the new Choose Payment Method page from CR-03) |
+| **Reviewer comment** | The payment option can only be clicked on the text. Make the whole box clickable. |
+| **Cause of the problem** | Each payment option box was a `<div>` holding a radio button and a text label. In HTML, only the radio button and its own label respond to a click, so clicking the empty part of the box did nothing. The box already showed a "hand" cursor, which made it look clickable. |
+| **What was changed** | **Before:** `<div class="payment-option">` with radio button + `<label>` text inside. **After:** the whole box is now the `<label class="payment-option">`, with the radio button and the text (`<span>`) inside it. Clicking anywhere in the box selects that option. The look of the box did not change. The CSS rule for the option text was updated to apply to the new `<span>`. |
+| **Files changed** | `web/WEB-INF/jsp/customer/checkout.jsp`, `web/WEB-INF/jsp/customer/changePayment.jsp`, `web/customer/style.css` |
+| **How it was tested** | Opened the Checkout page and the Choose Payment Method page. Checked that all 3 options on each page (FPX, Debit Card, Credit Card) now have the radio button inside the clickable box, and that the text style still applies. Placed an order with Debit Card to confirm the form still submits. |
+| **Result** | **Pass (functional)** – 3 of 3 options changed on both pages, and checkout works. Clicking the empty part of a box must be confirmed in the browser by the student (cannot be checked without a browser). |
+| **Screenshots** | CR-05-before.png, CR-05-after.png (Checkout page; for "after", click the empty right side of the "Credit Card" box and show it selected) |
+| **SRS/SDD impact** | None. |

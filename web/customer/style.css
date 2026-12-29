@@ -295,7 +295,7 @@ body{margin:0;background:#f0efe9;font-family:system-ui,Segoe UI,Arial,sans-serif
 .payment-option{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #ddd;border-radius:8px;cursor:pointer;transition:border-color .15s}
 .payment-option:hover{border-color:#5a3913}
 .payment-option input[type="radio"]{accent-color:#5a3913}
-.payment-option label{cursor:pointer;font-weight:600;font-size:14px}
+.payment-option label,.payment-option span{cursor:pointer;font-weight:600;font-size:14px}
 
 /* â”€â”€â”€ Empty State â”€â”€â”€ */
 .empty-state{background:#fff;padding:3vw;border-radius:0.6vw;border:1px solid #eee;text-align:center;color:#999}
@@ -579,7 +579,7 @@ body{font-size:1vw}
 .checkout-layout{grid-template-columns:1fr 25vw !important}
 .payment-options{gap:0.8vw !important}
 .payment-option{gap:0.8vw !important;padding:0.8vw 1.1vw !important;border-radius:0.6vw !important}
-.payment-option label{font-size:0.95vw !important}
+.payment-option label,.payment-option span{font-size:0.95vw !important}
 .empty-state{padding:3vw !important;border-radius:0.6vw !important}
 .empty-state h3{font-size:1.2vw !important;margin:1vw 0 0.5vw !important}
 .empty-state p{font-size:0.9vw !important}
