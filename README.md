@@ -28,7 +28,9 @@ git clone https://github.com/dzariefIman/PetraRTW_e-commerce.git
 
 **ZIP:** on GitHub click **Code → Download ZIP** and extract it to a short path with no spaces, e.g. `C:\projects\PetraRTW`.
 
-> **Downloaded before 29 Dec 2026?** Download the project again and redo step 4 (the database). The old `seedData.sql` caused "duplicate key" errors when registering or paying.
+**Getting updates:** if you cloned with Git, run `git pull` in the project folder. If you used the ZIP, download it again.
+
+> **Downloaded before 29 Dec 2026?** Get the latest version and redo step 4 (the database). The old `seedData.sql` caused "duplicate key" errors when registering or paying.
 
 ---
 
@@ -105,6 +107,40 @@ You can also register a new customer from the login page.
 
 ---
 
+## 7. Testing payments
+
+Payments are simulated; no real money or bank is used.
+
+| Method | What to enter | Result |
+|---|---|---|
+| Debit / Credit Card | Card `4242 4242 4242 4242`, any name, any expiry in `MM/YY` format (e.g. `12/27`), any 3-digit CVV | Always paid |
+| Debit / Credit Card | Card `4000 0000 0000 0002` (other fields as above) | Always declined |
+| Debit / Credit Card | Any other 16-digit number | Paid (about 1 in 20 is randomly declined) |
+| FPX Online Banking | Choose a bank, then any username and password | Paid (about 1 in 20 is randomly declined) |
+
+If you leave the bank or card page without paying, the order stays **Awaiting Payment**. Open it from **Purchase History** to pay with another method (**Change Payment**) or cancel it.
+
+---
+
+## Project structure
+
+```
+src/java/petra/
+  controller/   Servlets: handle each page and form
+  dao/          Database access (one class per table)
+  model/        Data classes (Customer, Product, Order, ...)
+  util/         Database connection, password hashing, login filter
+web/
+  WEB-INF/jsp/  Pages: customer/, salesAdmin/ and login.jsp
+  WEB-INF/web.xml  URL mappings
+  customer/, salesAdmin/  Stylesheets
+  assets/       Images (login background, demo product photos)
+schema.sql, seedData.sql, resetDB.sql   Database scripts
+docs/           Diagrams and the peer review change log
+```
+
+---
+
 ## Troubleshooting
 
 | Problem | Fix |
@@ -127,3 +163,4 @@ You can also register a new customer from the login page.
 - The database itself lives in NetBeans' Derby folder (e.g. `%APPDATA%\NetBeans\Derby\petra`), not in this repo. Only the scripts are in the repo.
 - Images uploaded while using the app go to `web/uploads/`, which is not committed to git.
 - If you add rows to `seedData.sql` with fixed IDs, update the `RESTART WITH` lines at the end of that file to (highest ID + 1).
+- Changes made after the peer review (25 Nov 2026) are listed in [`docs/CHANGELOG_REVIEW.md`](docs/CHANGELOG_REVIEW.md).
