@@ -78,3 +78,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass** (checks 1–3). Check 4 passed on the second try; the first try was randomly declined because of a separate bug found during testing (see EX-01). |
 | **Screenshots** | CR-04-before.png (card page with only the general message), CR-04-after.png (card page with messages under each field) |
 | **SRS/SDD impact** | SRS: the Make Payment exception flow "invalid card details" can now say "the system shows an error message beside each invalid field". SDD: update the card payment screen design. |
+
+---
+
+## EX-01 – Test card numbers typed with spaces were not recognised (found during testing, not from the review)
+
+| Item | Details |
+|---|---|
+| **Change ID** | EX-01 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Make Payment (Debit/Credit Card) |
+| **Reviewer comment** | None. Found while testing CR-04. |
+| **Cause of the problem** | The card page hint tells the customer to type the test cards with spaces ("4242 4242 4242 4242" = success, "4000 0000 0000 0002" = decline). The validation removed the spaces, but the payment simulation compared the number **with** the spaces. So neither test card was recognised, and the payment result was random (95% success). The "decline" card was usually accepted, and the order was marked as paid. |
+| **What was changed** | **Before:** card number compared with spaces, so the test cards did not work as described. **After:** spaces are removed before the card number is checked, so both test cards always behave as the hint says. |
+| **Files changed** | `src/java/petra/controller/PaymentGatewayServlet.java` (one line) |
+| **How it was tested** | Reproduced first: "4000 0000 0000 0002" was accepted and the order was marked PAID. After the fix: the decline card (with spaces) was declined 10 out of 10 times; the success card (with spaces) was paid on 8 out of 8 orders. (Two more test orders could not be placed because the test product ran out of stock; this was a test setup issue, not a failure of the fix.) |
+| **Result** | **Pass** |
+| **Screenshots** | Optional: EX-01-after.png (payment declined message after using 4000 0000 0000 0002) |
+| **SRS/SDD impact** | None. |

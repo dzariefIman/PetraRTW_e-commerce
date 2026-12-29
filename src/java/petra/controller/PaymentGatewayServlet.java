@@ -170,7 +170,8 @@ public class PaymentGatewayServlet extends HttpServlet {
             paymentDAO.updateStatus(paymentId, "PROCESSING", null, null);
 
             String gatewayRef = "FPX".equals(payment.getPaymentMethod()) ? bank : "SIM_" + System.currentTimeMillis();
-            boolean paid = simulatePayment(payment.getPaymentMethod(), cardNumber);
+            // Remove spaces so "4242 4242 4242 4242" (as shown in the hint) matches the test cards
+            boolean paid = simulatePayment(payment.getPaymentMethod(), cardNumber != null ? cardNumber.replaceAll("\\s", "") : null);
 
             if (paid) {
                 paymentDAO.markPaid(paymentId, gatewayRef);
