@@ -1,11 +1,8 @@
-/* ─── Staff PetraRTW ─── EXACT PHP Match ─── */
-/* All styles sourced from staff PHP files: staffHome, staffCustomers, staffProductManagement,
-   staffPurchaseHistory, staffPromotion, staffIssues, staffIssueDetail, staffFeedback,
-   draft, published, and styles.css */
+/* PetraRTW - staff (Sales Admin) styles */
 
 body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9}
 
-/* ─── Topbar (matches PHP .topbar) ─── */
+/* Topbar */
 .staff-header{background:#5a3913;color:#fff;display:flex;align-items:center;padding:12px 18px;position:sticky;top:0;z-index:100}
 .staff-header .brand{font-size:20px;font-weight:700;margin-right:18px;color:#fff;letter-spacing:normal;text-transform:none}
 .staff-header .right{margin-left:auto;display:flex;align-items:center;gap:16px}
@@ -14,11 +11,11 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 .staff-header .logout-link{color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;padding:6px 14px;border-radius:20px;text-decoration:none;transition:background-color .12s,color .12s}
 .staff-header .logout-link:hover{background:#fdecec;color:#7a1a1a}
 
-/* ─── Layout (matches PHP .layout) ─── */
+/* Layout */
 .staff-layout{display:flex;min-height:calc(100vh - 56px)}
 .staff-main{flex:1;padding:22px 28px;margin-left:256px}
 
-/* ─── Sidebar (matches PHP .sidebar + .navlink) ─── */
+/* Sidebar */
 .staff-sidebar{width:220px;background:#6b431a;padding:18px;color:#fff;position:fixed;top:56px;bottom:0;overflow-y:auto}
 .staff-sidebar .sidebar-label{display:none}
 .staff-sidebar a{display:block;background:#f6e9da;color:#5a3913;padding:10px 14px;border-radius:20px;margin:8px 0;text-decoration:none;font-weight:600;transition:background-color .12s,color .12s;font-size:14px;border-left:none}
@@ -30,15 +27,15 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 /* Logout link in sidebar (for navlink.logout) */
 .staff-sidebar a.logout-link:hover{background:#fdecec;color:#7a1a1a}
 
-/* ─── Page Title ─── */
+/* Page Title */
 .staff-main h1{margin:0;font-size:1.5rem;color:#333}
 .staff-main h2{margin:0;font-size:1.3rem;color:#333}
 .staff-main > .page-subtitle{color:#666;font-size:14px;margin-bottom:16px}
 
-/* ─── Card (matches PHP .card) ─── */
+/* Card */
 .card{background:#fff;padding:1.2rem;border-radius:0.6rem;border:1px solid #eee;box-sizing:border-box;width:100%;max-width:none;margin:0}
 
-/* ─── Buttons ─── */
+/* Buttons */
 .btn{display:inline-flex;align-items:center;gap:6px;padding:0.5rem 1.1rem;border:none;border-radius:0.5rem;cursor:pointer;font-weight:600;font-size:14px;font-family:inherit;text-decoration:none;transition:opacity .12s}
 .btn-primary{background:#b8864b;color:#fff}
 .btn-primary:hover{background:#a16f36}
@@ -63,17 +60,17 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 .btn-add{display:inline-flex;align-items:center;gap:6px;padding:0.5vw 1.1vw;background:#b8864b;color:#fff;border:none;border-radius:0.5rem;cursor:pointer;font-weight:600;font-size:14px;text-decoration:none}
 .btn-add:hover{background:#a16f36}
 
-/* ─── Alerts (matches PHP .alert) ─── */
+/* Alerts */
 .msg{padding:0.625rem 0.83rem;border-radius:0.4rem;margin-bottom:1rem;font-size:14px}
 .msg-success{background:#d1e7dd;border:1px solid #badbcc;color:#0d3b66}
 .msg-error{background:#f8d7da;border:1px solid #f5c2c7;color:#842029}
 
-/* ─── Toolbar (matches PHP .header-action) ─── */
+/* Toolbar */
 .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap;gap:12px}
 .toolbar-left{display:flex;align-items:center;gap:12px}
 .toolbar-right{display:flex;align-items:center;gap:10px}
 
-/* ─── Forms (matches PHP .form-group) ─── */
+/* Forms */
 .form-group{margin-bottom:0.85rem}
 .form-group label{display:block;margin-bottom:0.35rem;font-weight:600;color:#333;font-size:14px}
 .form-hint{font-size:12px;color:#999;margin-top:4px}
@@ -88,13 +85,13 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 .form-inline-group{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
 .form-inline-group .form-input{max-width:320px}
 
-/* ─── Search box (matches PHP .search-box) ─── */
+/* Search box */
 .search-box{margin-bottom:1.2rem;display:flex;gap:0.6rem;align-items:center;max-width:35rem}
 .search-box input{flex:1;padding:0.6rem 0.85rem;border:1px solid #ddd;border-radius:0.4rem;font-size:14px}
 .search-box button{padding:0.6rem 0.85rem;background:#fff;border:1px solid #ddd;border-radius:0.4rem;cursor:pointer;font-size:14px}
 .search-box button:hover{background:#f5f5f5}
 
-/* ─── Tables (matches PHP table styles) ─── */
+/* Tables */
 .table-wrap{overflow-x:auto}
 .table-wrap table{width:100%;border-collapse:collapse;background:#fff;border-radius:0;overflow:visible;box-shadow:none;border:none}
 .table-wrap th{padding:0.625rem 0.5rem;text-align:left;border-bottom:1px solid #ddd;background:#f9f9f9;font-weight:600;font-size:14px;color:#333;text-transform:none;letter-spacing:normal}
@@ -105,7 +102,7 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 .table-wrap .actions-cell a:hover{text-decoration:underline}
 .table-wrap .actions-cell .delete{color:#c33}
 
-/* ─── Status Badges (matches PHP .status-indicator + .status-dot) ─── */
+/* Status Badges */
 .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:20px;font-size:13px;font-weight:600}
 .badge::before{content:'';width:12px;height:12px;border-radius:50%;display:inline-block;flex-shrink:0}
 .badge-open{background:#fff3cd;color:#856404}
@@ -122,7 +119,7 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 .badge-inactive::before{background:#9e9e9e}
 .status-dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex-shrink:0}
 
-/* ─── Issue Detail (matches PHP .ticket-card + .info-card) ─── */
+/* Issue Detail */
 .issue-card{background:#fff;border-radius:8px;border:1px solid #ddd;overflow:hidden;margin-bottom:24px}
 .issue-header{background:#5a3913;color:#fff;padding:12px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
 .issue-header h1{margin:0;font-size:16px;color:#fff}
@@ -137,7 +134,7 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 .issue-status-form select{padding:8px 10px;border:1px solid #ddd;border-radius:4px;font-size:14px;background:#fff;font-family:inherit}
 .issue-status-form select:focus{outline:none;border-color:#5a3913}
 
-/* ─── Chat / Comments (matches PHP .chat-message) ─── */
+/* Chat / Comments */
 .comments-section{background:#fff;border-radius:8px;border:1px solid #ddd;overflow:hidden;margin-top:24px}
 .comments-section h3{background:#5a3913;color:#fff;padding:12px 18px;font-weight:600;margin:0;font-size:15px}
 .comments-body{padding:20px}
@@ -160,7 +157,7 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 .comment-reply-box textarea{flex:1;min-height:48px;max-height:140px;resize:vertical;border:1px solid #ddd;border-radius:14px;padding:12px 14px;font:inherit;line-height:1.5;box-sizing:border-box;width:100%;margin-bottom:10px}
 .comment-reply-box textarea:focus{outline:none;border-color:#5a3913}
 
-/* ─── Feedback (matches PHP .feedback-item) ─── */
+/* Feedback */
 .feedback-card{background:#fff;border:1px solid #eee;border-radius:0.6rem;padding:1.1rem;margin-bottom:0.9rem;display:flex;gap:1rem;align-items:flex-start}
 .feedback-avatar{width:3rem;height:3rem;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-weight:700;color:#666;flex-shrink:0;font-size:14px}
 .feedback-body{flex:1;min-width:0}
@@ -175,13 +172,13 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 .star-filled{color:#ffc107}
 .star-empty{color:#ddd}
 
-/* ─── Pagination (matches PHP .pagination) ─── */
+/* Pagination */
 .pagination{display:flex;gap:0.5rem;align-items:center;justify-content:flex-end;margin-top:1.2rem}
 .pagination a,.pagination strong{padding:0.35rem 0.7rem;border-radius:0.4rem;background:#fff;border:1px solid #ddd;color:#333;text-decoration:none;font-size:14px}
 .pagination a:hover{background:#f5f5f5}
 .pagination strong{background:#b8864b;color:#fff;border-color:#a16f36}
 
-/* ─── Modal ─── */
+/* Modal */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:1000}
 .modal.open{display:flex}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:1000}
@@ -195,7 +192,7 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 .modal-close:hover{background:#f0f0f0}
 .modal-img{max-width:90vw;max-height:85vh;border-radius:0.6rem;display:block}
 
-/* ─── Product ─── */
+/* Product */
 .product-img{width:48px;height:48px;object-fit:cover;border-radius:4px}
 .product-img-lg{max-width:150px;max-height:150px;border-radius:4px}
 .stock-input{width:65px;padding:6px 8px;border:1px solid #ddd;border-radius:4px;font-size:14px;text-align:center}
@@ -203,10 +200,10 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 .image-preview{margin-top:0.3rem;max-width:120px;max-height:80px;border-radius:4px;overflow:hidden;display:none}
 .image-preview img{width:100%;height:auto;object-fit:cover}
 
-/* ─── Empty State ─── */
+/* Empty State */
 .empty-state{text-align:center;padding:20px;color:#999;font-size:14px}
 
-/* ─── Utilities ─── */
+/* Utilities */
 .mt-10{margin-top:10px}
 .mt-15{margin-top:15px}
 .mt-20{margin-top:20px}
@@ -230,14 +227,14 @@ body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f0efe9
 /* preserve existing forms with display:inline-block */
 form[style*="inline-block"]{display:inline-block!important}
 
-/* ─── Empty State ─── */
+/* Empty State */
 .empty-state svg{margin:0 auto 16px;display:block}
 .empty-state p{font-size:18px;margin:0}
 
-/* ─── Pagination Wrap ─── */
+/* Pagination Wrap */
 .pagination-wrap{margin-top:12px;display:flex;justify-content:flex-end;align-items:center}
 
-/* ─── Purchase Detail ─── */
+/* Purchase Detail */
 .detail-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
 .detail-title{margin:0;font-size:30px;letter-spacing:.2px}
 .detail-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:16px}
@@ -247,31 +244,31 @@ form[style*="inline-block"]{display:inline-block!important}
 .summary-spacer{margin-top:12px}
 .summary-voucher{color:#c33}
 
-/* ─── Status Indicators ─── */
+/* Status Indicators */
 .status-indicator{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:0.85rem}
 .status-dot.New{background:#4caf50}
 .status-dot.Processing{background:transparent;border:2px solid #4caf50;width:8px;height:8px}
 .status-dot.Pending{background:#ffc107}
 .status-dot.Closed{background:#9e9e9e}
 
-/* ─── Chat Input ─── */
+/* Chat Input */
 .chat-input{width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:14px;font:inherit;resize:vertical;min-height:48px;box-sizing:border-box}
 .chat-input:focus{outline:none;border-color:#5a3913}
 
-/* ─── Issue Detail ─── */
+/* Issue Detail */
 .issue-form-padding{padding:12px}
 .issue-svg-icon{vertical-align:middle}
 .issue-compose-flex{flex:1}
 
-/* ─── Delete/Modal Buttons ─── */
+/* Delete/Modal Buttons */
 .btn-delete-sm{padding:0.5rem 1.1rem;font-size:0.85rem}
 .btn-danger-sm{background:#f28b82;border:1px solid #f28b82;color:#fff}
 
-/* ─── Modal Actions ─── */
+/* Modal Actions */
 .modal-actions{display:flex;gap:8px;justify-content:center;margin-top:12px}
 .modal-actions-right{display:flex;gap:8px;justify-content:flex-end;margin-top:1rem}
 
-/* ─── Product ─── */
+/* Product */
 .total-stock-text{font-weight:600}
 .image-error{font-size:0.75rem;color:#d32f2f;margin-top:0.3rem;display:none}
 .sizes-container{display:flex;flex-direction:column;gap:0.5rem}
@@ -281,7 +278,7 @@ form[style*="inline-block"]{display:inline-block!important}
 .size-row-qty{width:6rem;padding:0.4rem 0.6rem;border:1px solid #ddd;border-radius:0.4rem}
 .size-row-remove{padding:0.3rem 0.6rem}
 
-/* ─── Customers ─── */
+/* Customers */
 .search-box-wide{max-width:none;padding:1rem;background:#fbfbfc;border:1px solid #e9e4dc;border-radius:0.5rem;flex-wrap:wrap}
 .search-field-wrap{flex:1;min-width:180px}
 .search-field-label{display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#7a86a6}
@@ -295,7 +292,7 @@ form[style*="inline-block"]{display:inline-block!important}
 .customer-modal-content-center{background:#fff;padding:1.2rem;border-radius:0.6rem;width:360px;max-width:95vw;text-align:center}
 .customer-modal-content-center h3{margin:0 0 0.5rem}
 
-/* ─── purchaseHistory.jsp CSS ─── */
+/* Purchase history page */
 .alert{padding:0.625rem 0.83rem;border-radius:0.4rem;margin-bottom:1rem;font-size:0.85rem}
 .alert-success{background:#d1e7dd;border:1px solid #badbcc;color:#0d3b66}
 .alert-error{background:#f8d7da;border:1px solid #f5c2c7;color:#842029}
@@ -314,7 +311,7 @@ td{padding:12px 8px;border-bottom:1px solid #eee;font-size:0.85rem;vertical-alig
 tr{cursor:pointer}
 tr:hover{background:#f9f9f9}
 
-/* ─── purchaseDetail.jsp CSS ─── */
+/* Purchase detail page */
 .back-btn{display:inline-block;padding:10px 16px;border-radius:12px;border:1px solid #ddd;background:#fff;text-decoration:none;color:#333;margin-bottom:16px;font-size:14px}
 .back-btn:hover{background:#f5f5f5}
 .item-row{display:flex;gap:16px;border-bottom:1px solid #eee;padding:16px 0}
@@ -331,7 +328,7 @@ tr:hover{background:#f9f9f9}
 .print-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:#5a3913;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:14px}
 .print-btn:hover{background:#6b4a1a}
 
-/* ─── products.jsp CSS ─── */
+/* Products page */
 .header-action{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
 .header-action h1{margin:0;font-size:1.3rem;color:#333}
 .btn-add{background:#b8864b;color:#fff;border:none;padding:0.5rem 1.1rem;border-radius:0.5rem;cursor:pointer;font-weight:600;font-size:0.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -377,7 +374,7 @@ tr:hover{background:#f9f9f9}
 .notification-empty{padding:1.25rem;text-align:center;color:#999;font-size:0.68rem}
 .search-form .search-field select{width:100%;padding:0.6rem 0.8rem;border:1px solid #ddd;border-radius:0.35rem;font-size:0.9rem;box-sizing:border-box;background:#fff;cursor:pointer}
 
-/* ─── staffIssueDetail.jsp CSS ─── */
+/* Issue detail page */
 .detail-container{display:flex;gap:24px;flex-wrap:wrap}
 .ticket-card{flex:1;min-width:400px;background:#fff;border-radius:8px;border:1px solid #ddd;overflow:hidden}
 .ticket-header{background:#5a3913;color:#fff;padding:12px 18px;font-weight:600}
@@ -479,12 +476,12 @@ tr:hover{background:#f9f9f9}
 .attachment-modal-download{position:absolute;top:-12px;right:34px;width:34px;height:34px;border:none;border-radius:50%;background:#fff;color:#333;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none}
 .attachment-modal-download svg{width:16px;height:16px;display:block}
 
-/* ─── staffIssues.jsp CSS ─── */
+/* Issues page */
 .search-form .search-field{flex:1;min-width:180px}
 .btn-action{padding:0.35rem 0.75rem;background:#5a3913;color:#fff;text-decoration:none;border-radius:0.35rem;font-size:0.85rem;display:inline-block}
 .btn-action:hover{background:#6b4a1a}
 
-/* ─── Promotions (matches PHP staffPromotion.php) ─── */
+/* Advertisements (promotions) */
 .promotion-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
 .promotion-card{background:#fff;border:1px solid #eee;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 .promotion-card.draft{opacity:0.8;border-color:#ccc}
@@ -521,14 +518,14 @@ tr:hover{background:#f9f9f9}
 .edit-modal-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:1.1rem}
 .flex-1{flex:1}
 
-/* ─── Product modal layout ─── */
+/* Product modal layout */
 .form-row-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sizes-grid{display:flex;gap:10px;flex-wrap:wrap}
 .size-cell{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px}
 .size-cell .stock-size-label{font-size:12px;font-weight:600;color:#666;text-transform:uppercase}
 .size-input{width:70px;text-align:center;padding:6px 8px !important}
 
-/* ─── Keep layout proportional to viewport — vw overrides ─── */
+/* Large screens: sizes scale with the screen width (vw) */
 .staff-header{padding:0.9vw 1.2vw !important}
 .staff-header .brand{font-size:1.9vw !important}
 .staff-header .right{gap:1.2vw !important}
@@ -711,7 +708,7 @@ tr:hover{background:#f9f9f9}
 .form-group input.error,.form-group textarea.error{border-width:0.07vw}
 .validation-error{font-size:0.75vw !important}
 
-/* ─── Mobile fallback (≤900px) — fixed px only for tiny screens ─── */
+/* Small screens (900px and below): fixed pixel sizes */
 @media (max-width:900px){
     .staff-sidebar{display:none}
     .staff-main{margin-left:0;padding:10px 14px}
