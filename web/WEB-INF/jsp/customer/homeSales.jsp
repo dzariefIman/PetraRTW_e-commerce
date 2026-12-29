@@ -26,9 +26,9 @@
                 <% boolean outOfStock = p.getTotalStock() <= 0; %>
                 <% if (outOfStock) { %>
                     <div style="background:#fff;border:1px solid #eee;border-radius:0.375rem;padding:0.75rem;display:flex;flex-direction:column;gap:0.5rem;opacity:0.55;filter:grayscale(0.4)">
-                        <div style="height:13.75rem;display:flex;align-items:center;justify-content:center;background:#fafafa;overflow:hidden;border-radius:0.25rem;position:relative">
+                        <div style="aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#fafafa;overflow:hidden;border-radius:0.25rem;position:relative">
                             <% if (p.getProductImage() != null && !p.getProductImage().isEmpty()) { %>
-                                <img src="<%= ctx + "/" + p.getProductImage() %>" alt="" style="max-width:100%;max-height:100%;object-fit:contain">
+                                <img src="<%= ctx + "/" + p.getProductImage() %>" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
                             <% } else { %>
                                 <div style="color:#999">No image</div>
                             <% } %>
@@ -39,9 +39,9 @@
                     </div>
                 <% } else { %>
                     <a href="<%= ctx %>/product?id=<%= p.getProductId() %>" style="text-decoration:none;color:inherit;background:#fff;border:1px solid #eee;border-radius:0.375rem;padding:0.75rem;display:flex;flex-direction:column;gap:0.5rem;transition:box-shadow .2s">
-                        <div style="height:13.75rem;display:flex;align-items:center;justify-content:center;background:#fafafa;overflow:hidden;border-radius:0.25rem">
+                        <div style="aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#fafafa;overflow:hidden;border-radius:0.25rem">
                             <% if (p.getProductImage() != null && !p.getProductImage().isEmpty()) { %>
-                                <img src="<%= ctx + "/" + p.getProductImage() %>" alt="" style="max-width:100%;max-height:100%;object-fit:contain">
+                                <img src="<%= ctx + "/" + p.getProductImage() %>" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
                             <% } else { %>
                                 <div style="color:#999">No image</div>
                             <% } %>
