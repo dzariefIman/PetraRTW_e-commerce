@@ -258,3 +258,60 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass (functional)**. Equal size and right-side placement to be confirmed with screenshots. |
 | **Screenshots** | CR-13-before.png, CR-13-after.png (Manage Advertisement page with a draft and a published advertisement) |
 | **SRS/SDD impact** | SDD: update the Manage Advertisement screen design. SRS: none. |
+
+---
+
+## CR-14 – Manage Feedback wording (not changed)
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-14 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Manage Feedback |
+| **Reviewer comment** | The feature wording is wrong; the reviewer noted "submit feedback". |
+| **Cause of the problem** | Not a defect. The current wording was checked against the SRS use case name "Manage Feedback". Current wording on screen: **Customer:** "Give Feedback" (button on the purchase detail page and page title), form field "Feedback" with a "Submit" button, "My Reviews" page with "Write New Review", and "Customer Feedback" on the Promotions page. **Staff:** "View Feedback" in the sidebar and "Customer Feedback" as the page title. |
+| **What was changed** | Nothing. The student (system owner) decided the wording does not need to change. |
+| **Files changed** | None |
+| **How it was tested** | Not applicable. |
+| **Result** | **Not changed** – decision by the system owner. |
+| **Screenshots** | Not required. |
+| **SRS/SDD impact** | None. |
+
+---
+
+## Summary of all changes
+
+| Change ID | Use case | Reviewer comment (short) | Files changed | Result |
+|---|---|---|---|---|
+| CR-01 | Browse Product, Manage Cart, View Purchase History, Manage Advertisement | Images do not load | `seedData.sql`, `web/assets/products/` | Pass |
+| CR-02 | Browse Product | Images do not fit their container | `homeSales.jsp` | Pass (functional) |
+| CR-03 | Make Payment | Change Payment Method returns to the bank page | `PurchaseServlet.java`, `OrderDAO.java`, `changePayment.jsp` (new), `purchaseDetail.jsp` | Pass |
+| CR-04 | Make Payment | Card form does not show which field is wrong | `PaymentGatewayServlet.java`, `cardPayment.jsp` | Pass |
+| EX-01 | Make Payment | (Found in testing) test cards with spaces not recognised | `PaymentGatewayServlet.java` | Pass |
+| CR-05 | Make Payment | Payment option clickable on text only | `checkout.jsp`, `changePayment.jsp`, `customer/style.css` | Pass (functional) |
+| CR-06 | Make Payment | Secure card payment page too small (FPX page also enlarged) | `cardPayment.jsp`, `fpxPayment.jsp` | Pass (functional) |
+| CR-07 | Manage Cart | No confirmation when removing a product | `cart.jsp` | Pass (functional) |
+| CR-08 | Manage Cart | Size cannot be edited in the cart | `CartServlet.java`, `CartDAO.java`, `Cart.java`, `cart.jsp`, `customer/style.css` | Pass |
+| CR-09 | Create Account | Form too small, "Create account" text almost transparent | `login.jsp` | Pass (functional) |
+| CR-10 | Login | Login area and font too small | `login.jsp` | Pass (functional) |
+| CR-11 | Browse Product | "Browse All Collections" looks like a search button | `home.jsp` | Pass (functional) |
+| CR-12 | Manage Product | Add Product button not clearly visible | `products.jsp`, `salesAdmin/style.css` | Pass (functional) |
+| CR-13 | Manage Advertisement | Delete button small, inconsistent size and placement | `salesAdmin/style.css` | Pass (functional) |
+| CR-14 | Manage Feedback | Wording | None | Not changed (owner decision) |
+
+**"Pass (functional)"** means the change was checked on the running system (pages load, new styles and elements are present, and features still work), but the visual result (size, colour, position) can only be confirmed with the BEFORE/AFTER screenshots.
+
+No database schema changes were made. No new frameworks or libraries were added.
+
+---
+
+## Not fixed, with reason
+
+| Item | Reason |
+|---|---|
+| CR-14 Manage Feedback wording | The system owner decided the current wording matches the SRS use case "Manage Feedback", so it was not changed. |
+| Small text on other pages when using a small laptop screen | Many customer and staff pages size their text by screen width (vw units), so text is smaller on small laptop screens. Only the pages named by the reviewer were changed, to keep each fix small. Changing every page would be a larger redesign. |
+| Product images are WebP files with a `.jpg` name | Found during CR-01. Modern browsers (Chrome, Edge, Firefox, Safari 14+) show them correctly, so they were not converted. Very old browsers may not show them. |
+| Error page when the payment page link is edited by hand | Found during EX-01 testing. If `payment_id` in the address is not a number, the server shows an error page (HTTP 500) instead of going back. A normal user cannot reach this by using the system's buttons, so it was not in the scope of this review. |
+| Cart quantity and remove actions do not check stock or owner on the server | Found during CR-08. The existing "update quantity" action relies on the browser's maximum value for stock, and "update quantity" and "remove" do not check that the cart item belongs to the logged-in customer. The new "change size" action does both checks. The existing actions were not changed because they were not part of the review comments. |
+| Card expiry date in the past is accepted | Found during CR-04. The validation only checks the MM/YY format, not whether the card has expired. The validation rules were kept the same, as the reviewer asked only for clearer messages. |
