@@ -34,9 +34,9 @@
             <div class="alert alert-error"><%= flashErr %></div>
         <% } %>
 
-        <div class="header-action">
+        <div class="header-action stacked">
             <h1>Product Management</h1>
-            <button class="btn-add" onclick="openAddModal()">+ Add Product</button>
+            <button class="btn-add btn-add-lg" onclick="openAddModal()">+ Add Product</button>
         </div>
 
         <form method="get" action="<%= ctx %>/salesAdmin/products" class="search-form">

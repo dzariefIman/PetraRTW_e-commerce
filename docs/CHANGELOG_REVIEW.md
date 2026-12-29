@@ -222,3 +222,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass (functional)** – 2 of 2 buttons changed and both links work. Appearance to be confirmed with screenshots. |
 | **Screenshots** | CR-11-before.png, CR-11-after.png (home page, left side of a collection row) |
 | **SRS/SDD impact** | SDD: update the Browse Product (home page) screen design. SRS: none. |
+
+---
+
+## CR-12 – Add Product button is not in a clearly visible position
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-12 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Manage Product (add product) |
+| **Reviewer comment** | Manage Product: move the Add Product button to a clearly visible position. |
+| **Cause of the problem** | The "+ Add Product" button sat at the far right end of the title row (the row is spread from left to right). On a wide screen it was far from the title and the search form, where staff look first. The text was also small (0.95vw, about 13px on a laptop). |
+| **What was changed** | **Before:** small button at the far right of the "Product Management" title row. **After:** the button is directly under the "Product Management" title, on the left, above the search form, so it is the first action staff see. It is larger (14–17px text depending on screen width, more padding) and keeps the same brown colour. It still opens the same Add Product form. Position chosen by the student: under the title, on the left. |
+| **Files changed** | `web/WEB-INF/jsp/salesAdmin/products.jsp`, `web/salesAdmin/style.css` (new `stacked` and `btn-add-lg` styles, used only on this page) |
+| **How it was tested** | Logged in as staff and opened Manage Product. Checked that the page shows the title first and the Add Product button directly under it, that the new styles are loaded, and that the button still calls the Add Product form. Added a test product "CR12 Test Shawl" and found it in the product list by search. |
+| **Result** | **Pass (functional)**. Position and size to be confirmed with screenshots. |
+| **Screenshots** | CR-12-before.png, CR-12-after.png (Manage Product page, top part) |
+| **SRS/SDD impact** | SDD: update the Manage Product screen design. SRS: none. |
