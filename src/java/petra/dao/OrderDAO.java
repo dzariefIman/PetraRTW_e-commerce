@@ -286,6 +286,17 @@ public class OrderDAO {
         }
     }
 
+    public boolean updatePaymentMethod(String orderNum, int custId, String paymentMethod) throws SQLException {
+        String sql = "UPDATE orders SET payment_method = ? WHERE order_num = ? AND cust_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, paymentMethod);
+            ps.setString(2, orderNum);
+            ps.setInt(3, custId);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
     public boolean updatePaymentInfo(String orderNum, String paymentMethod, String gateway, String gatewayRef) throws SQLException {
         String sql = "UPDATE orders SET payment_method = ?, payment_gateway = ?, gateway_ref = ?, order_status = 'PAID' WHERE order_num = ?";
         try (Connection conn = DBConnection.getConnection();

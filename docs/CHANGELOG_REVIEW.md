@@ -42,3 +42,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass (functional)** – all 7 boxes changed and all images load (HTTP 200). Appearance to be confirmed with screenshots. |
 | **Screenshots** | CR-02-before.png, CR-02-after.png (collection page after clicking "Browse All Collections") |
 | **SRS/SDD impact** | None. Layout only; the Browse Product screen design may be updated with the new screenshot. |
+
+---
+
+## CR-03 – "Change Payment Method" returns to the bank page
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-03 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Make Payment (alternative flow: change payment method), started from View Purchase History |
+| **Reviewer comment** | "Change Payment Method" returns to the bank page. It should go to the choose payment method page. |
+| **Cause of the problem** | When the customer clicked **Change Payment** on an unpaid order, the system cancelled the old payment and created a new one with the **same** payment method, then sent the customer straight to the payment gateway. So the customer saw the same bank page again and had no way to choose another method. There was no "choose payment method" page for an existing order; the only one was the checkout page, which works from the cart (and the cart is already empty after checkout). |
+| **What was changed** | **Before:** Change Payment → same bank page. **After:** Change Payment → new **Choose Payment Method** page with the same options as checkout (FPX Online Banking with bank list, Debit Card, Credit Card). The current method is pre-selected, and the page shows the order number and total. When the customer clicks **Continue to Payment**, the system cancels (voids) the old payment, saves the new method on the order, creates a new payment, and opens the correct page (bank login page for FPX, card page for Debit/Credit). If no method is chosen, or FPX is chosen without a bank, an error message is shown. **Back to Order** returns to the order detail page. Only orders with status "Awaiting Payment" can be changed. The confirmation message on the order page was updated to match. |
+| **Files changed** | `src/java/petra/controller/PurchaseServlet.java`, `src/java/petra/dao/OrderDAO.java` (new method `updatePaymentMethod`), `web/WEB-INF/jsp/customer/changePayment.jsp` (new page), `web/WEB-INF/jsp/customer/purchaseDetail.jsp` (confirmation text) |
+| **How it was tested** | Reproduced first: placed an FPX (Maybank2u) order, left the bank page, clicked Change Payment → it opened the Maybank2u page again (problem confirmed). After the fix, on order #0017: 1. Change Payment opens "Choose Payment Method" with FPX pre-selected. 2. FPX without a bank → error "Please select your bank for FPX Online Banking." 3. No method → error "Please select a payment method." 4. Credit Card → Credit Card payment page. 5. Changed again to FPX + CIMB Clicks → CIMB bank page. 6. A paid order (#0015) cannot be changed (returns to its detail page). 7. Database check: all old payments for #0017 are VOIDED, only the latest one is active, and the order's payment method was updated. |
+| **Result** | **Pass** (all 7 checks). |
+| **Screenshots** | CR-03-before.png (bank page shown after clicking Change Payment), CR-03-after.png (new Choose Payment Method page) |
+| **SRS/SDD impact** | **Yes.** SRS: update the "change payment method" alternative flow of Make Payment / View Purchase History. New steps: system shows the Choose Payment Method page → customer selects a method (and bank for FPX) → system voids the old payment, updates the order's payment method and creates a new payment → system shows the payment page for the chosen method. SDD: add the new screen "Choose Payment Method"; update the sequence diagram for changing payment method (PurchaseServlet now calls `OrderDAO.updatePaymentMethod`); add `updatePaymentMethod()` to OrderDAO in the class diagram. |

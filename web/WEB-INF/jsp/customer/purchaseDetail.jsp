@@ -80,7 +80,7 @@
 
     <% if (canAct) { %>
         <div class="mt-20" style="border-top:1px solid #eee;padding-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-            <form action="<%= ctx %>/purchases" method="post" onsubmit="return confirm('Change payment method for this order? You will be redirected to the payment page.');">
+            <form action="<%= ctx %>/purchases" method="post" onsubmit="return confirm('Change payment method for this order? You can choose a new payment method on the next page.');">
                 <input type="hidden" name="action" value="change_payment">
                 <input type="hidden" name="order_num" value="<%= summary.getOrderNum() %>">
                 <button type="submit" class="btn btn-primary">Change Payment</button>

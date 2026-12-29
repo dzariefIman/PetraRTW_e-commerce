@@ -97,32 +97,48 @@ public class PurchaseServlet extends HttpServlet {
                 orderDAO.cancelOrder(orderNum, customerId);
                 resp.sendRedirect(req.getContextPath() + "/purchases/detail?order=" + orderNum);
             } else if ("change_payment".equals(action)) {
+                // Step 1: show the "Choose Payment Method" page for this order
                 Order summary = orderDAO.findOrderSummary(orderNum, customerId);
-                if (summary == null) {
-                    resp.sendRedirect(req.getContextPath() + "/purchases");
+                if (summary == null || !"AWAITING_PAYMENT".equals(summary.getOrderStatus())) {
+                    resp.sendRedirect(req.getContextPath() + "/purchases/detail?order=" + orderNum);
+                    return;
+                }
+                req.setAttribute("summary", summary);
+                req.setAttribute("total", calculateTotal(orderNum, customerId, summary));
+                req.getRequestDispatcher("/WEB-INF/jsp/customer/changePayment.jsp").forward(req, resp);
+            } else if ("confirm_change_payment".equals(action)) {
+                // Step 2: save the chosen method and go to its payment page
+                Order summary = orderDAO.findOrderSummary(orderNum, customerId);
+                if (summary == null || !"AWAITING_PAYMENT".equals(summary.getOrderStatus())) {
+                    resp.sendRedirect(req.getContextPath() + "/purchases/detail?order=" + orderNum);
+                    return;
+                }
+                java.math.BigDecimal total = calculateTotal(orderNum, customerId, summary);
+
+                String paymentMethod = req.getParameter("payment_method");
+                String bank = req.getParameter("bank");
+                boolean validMethod = "FPX".equals(paymentMethod) || "DEBIT".equals(paymentMethod) || "CREDIT".equals(paymentMethod);
+                boolean bankMissing = "FPX".equals(paymentMethod) && (bank == null || bank.trim().isEmpty());
+                if (!validMethod || bankMissing) {
+                    req.setAttribute("error", bankMissing ? "Please select your bank for FPX Online Banking." : "Please select a payment method.");
+                    req.setAttribute("summary", summary);
+                    req.setAttribute("total", total);
+                    req.getRequestDispatcher("/WEB-INF/jsp/customer/changePayment.jsp").forward(req, resp);
                     return;
                 }
 
                 Payment oldPayment = paymentDAO.findLatestByOrderNum(orderNum);
-                String oldGatewayRef = null;
                 if (oldPayment != null) {
-                    oldGatewayRef = oldPayment.getGatewayRef();
                     paymentDAO.updateStatus(oldPayment.getPaymentId(), "VOIDED", "CHANGED", "Customer changed payment method");
                 }
-
-                java.math.BigDecimal total = java.math.BigDecimal.ZERO;
-                List<Order> items = orderDAO.findItemsByOrderNum(orderNum, customerId);
-                for (Order item : items) {
-                    if (item.getItemSubTotal() != null) total = total.add(item.getItemSubTotal());
-                }
-                if (summary.getShippingFee() != null) total = total.add(summary.getShippingFee());
+                orderDAO.updatePaymentMethod(orderNum, customerId, paymentMethod);
 
                 Payment newPayment = new Payment();
                 newPayment.setOrderId(summary.getOrderId());
                 newPayment.setOrderNum(orderNum);
-                newPayment.setPaymentMethod(summary.getPaymentMethod());
-                newPayment.setGateway("FPX".equals(summary.getPaymentMethod()) ? "FPX" : "MOCK_CARD");
-                newPayment.setGatewayRef(oldGatewayRef);
+                newPayment.setPaymentMethod(paymentMethod);
+                newPayment.setGateway("FPX".equals(paymentMethod) ? "FPX" : "MOCK_CARD");
+                newPayment.setGatewayRef("FPX".equals(paymentMethod) ? bank : "SIM_" + System.currentTimeMillis());
                 newPayment.setAmount(total);
                 newPayment.setStatus("INITIATED");
                 int newPaymentId = paymentDAO.create(newPayment);
@@ -135,5 +151,16 @@ public class PurchaseServlet extends HttpServlet {
         } catch (SQLException e) {
             throw new ServletException(e);
         }
+    }
+
+    // Order total = item subtotals + shipping fee (same calculation as before)
+    private java.math.BigDecimal calculateTotal(String orderNum, int customerId, Order summary) throws SQLException {
+        java.math.BigDecimal total = java.math.BigDecimal.ZERO;
+        List<Order> items = orderDAO.findItemsByOrderNum(orderNum, customerId);
+        for (Order item : items) {
+            if (item.getItemSubTotal() != null) total = total.add(item.getItemSubTotal());
+        }
+        if (summary.getShippingFee() != null) total = total.add(summary.getShippingFee());
+        return total;
     }
 }
