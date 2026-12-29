@@ -11,3 +11,9 @@ nb-configuration.xml
 .DS_Store
 Thumbs.db
 web/uploads/
+
+# Derby log (rewritten every time Derby starts)
+derby.log
+
+# Keep the Derby JDBC driver in the repo so the app runs without extra setup
+!web/WEB-INF/lib/derbyclient.jar
