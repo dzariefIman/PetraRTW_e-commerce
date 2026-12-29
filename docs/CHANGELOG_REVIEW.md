@@ -132,3 +132,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass (functional)** – both pages load with the new sizes and payment still works. Visual size to be confirmed with screenshots. |
 | **Screenshots** | CR-06-before-card.png, CR-06-after-card.png, CR-06-before-fpx.png, CR-06-after-fpx.png (take all at 100% browser zoom) |
 | **SRS/SDD impact** | SDD: update the card payment and FPX payment screen designs with the new screenshots. SRS: none. |
+
+---
+
+## CR-07 – Removing a product from the cart has no confirmation
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-07 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Manage Cart (remove item) |
+| **Reviewer comment** | Removing a product has no confirmation. Add one. |
+| **Cause of the problem** | The **Remove** button in the cart was a plain link to the remove action. One click deleted the item at once, with no chance to cancel. |
+| **What was changed** | **Before:** one click on Remove deleted the item. **After:** clicking Remove shows a confirmation box, for example "Remove Wayuni Kurung Pahang (size XL) from your cart?". The item is removed only if the customer clicks **OK**; **Cancel** keeps it. This uses the same browser confirmation box already used for "Cancel Order". It applies to both in-stock and out-of-stock items. |
+| **Files changed** | `web/WEB-INF/jsp/customer/cart.jsp` |
+| **How it was tested** | Added two items to the cart. Checked that both Remove links show the confirmation with the correct product name and size. Confirmed that removing an item (after OK) still works: 2 items → 1 item. |
+| **Result** | **Pass (functional)**. The OK/Cancel box itself appears in the browser and should be shown in the AFTER screenshot. |
+| **Screenshots** | CR-07-before.png (cart before clicking Remove), CR-07-after.png (confirmation box shown after clicking Remove) |
+| **SRS/SDD impact** | SRS: add a step to the Manage Cart "remove item" flow: "System asks the customer to confirm the removal. If the customer cancels, the item stays in the cart." SDD: none. |

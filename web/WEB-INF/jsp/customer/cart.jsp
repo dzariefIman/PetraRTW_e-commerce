@@ -70,7 +70,7 @@
                                     <input type="number" name="quantity" value="<%= item.getQuantity() %>" min="1" max="<%= item.getStock() %>" class="qty-input" readonly>
                                     <button type="button" class="qty-btn" onclick="this.previousElementSibling.stepUp();this.form.submit();">+</button>
                                 </form>
-                                <a href="<%= ctx %>/cart?action=remove&cartId=<%= item.getCartId() %>" class="cart-item-remove">Remove</a>
+                                <a href="<%= ctx %>/cart?action=remove&cartId=<%= item.getCartId() %>" class="cart-item-remove" onclick="return confirm('Remove <%= item.getTitle() != null ? item.getTitle().replace("\\", "").replace("'", "\\'").replace("\"", "") : "this item" %> (size <%= item.getSize() %>) from your cart?');">Remove</a>
                             </div>
                             <div class="cart-item-meta mt-10">Subtotal: RM <%= String.format("%.2f", item.getSubtotal()) %></div>
                         </div>
@@ -99,7 +99,7 @@
                                     <div class="cart-item-meta">Size: <%= item.getSize() %></div>
                                 <% } %>
                                 <div class="cart-item-meta">Qty: <%= item.getQuantity() %></div>
-                                <a href="<%= ctx %>/cart?action=remove&cartId=<%= item.getCartId() %>" class="cart-item-remove">Remove</a>
+                                <a href="<%= ctx %>/cart?action=remove&cartId=<%= item.getCartId() %>" class="cart-item-remove" onclick="return confirm('Remove <%= item.getTitle() != null ? item.getTitle().replace("\\", "").replace("'", "\\'").replace("\"", "") : "this item" %> (size <%= item.getSize() %>) from your cart?');">Remove</a>
                             </div>
                         </div>
                     <% } %>
