@@ -27,35 +27,35 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
-        .bank-header { width: 100%; background: #2c3e50; color: #fff; padding: 16px 24px; text-align: center; }
-        .bank-header h1 { font-size: 20px; font-weight: 600; letter-spacing: 1px; }
-        .bank-header p { font-size: 12px; opacity: 0.8; margin-top: 4px; }
-        .container { width: 100%; max-width: 460px; padding: 24px 16px; flex: 1; }
-        .card-box { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 24px; margin-bottom: 16px; }
-        .card-box h2 { font-size: 16px; color: #333; margin-bottom: 16px; }
-        .method-badge { display: inline-block; background: #2c3e50; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 16px; letter-spacing: 0.5px; }
-        .order-info { background: #f8f9fa; border-radius: 6px; padding: 14px; margin-bottom: 16px; }
-        .order-info .row { display: flex; justify-content: space-between; font-size: 14px; color: #555; margin-bottom: 6px; }
+        .bank-header { width: 100%; background: #2c3e50; color: #fff; padding: 20px 24px; text-align: center; }
+        .bank-header h1 { font-size: 26px; font-weight: 600; letter-spacing: 1px; }
+        .bank-header p { font-size: 14px; opacity: 0.8; margin-top: 4px; }
+        .container { width: 100%; max-width: 640px; padding: 36px 20px; flex: 1; }
+        .card-box { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 36px 40px; margin-bottom: 16px; }
+        .card-box h2 { font-size: 22px; color: #333; margin-bottom: 20px; }
+        .method-badge { display: inline-block; background: #2c3e50; color: #fff; padding: 8px 20px; border-radius: 20px; font-size: 15px; font-weight: 600; margin-bottom: 16px; letter-spacing: 0.5px; }
+        .order-info { background: #f8f9fa; border-radius: 6px; padding: 18px; margin-bottom: 16px; }
+        .order-info .row { display: flex; justify-content: space-between; font-size: 16px; color: #555; margin-bottom: 6px; }
         .order-info .row:last-child { margin-bottom: 0; }
         .order-info .row span:last-child { font-weight: 700; color: #2c3e50; }
-        .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px; }
-        .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background: #fff; box-sizing: border-box; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 15px; font-weight: 600; color: #444; margin-bottom: 6px; }
+        .form-group input { width: 100%; padding: 14px 16px; border: 1px solid #ccc; border-radius: 6px; font-size: 17px; background: #fff; box-sizing: border-box; }
         .form-group input:focus { outline: none; border-color: #2c3e50; }
-        .form-row { display: flex; gap: 12px; }
+        .form-row { display: flex; gap: 16px; }
         .form-row .form-group { flex: 1; }
-        .hint { font-size: 11px; color: #999; margin-top: 4px; }
+        .hint { font-size: 13px; color: #999; margin-top: 4px; }
         .form-group input.invalid { border-color: #c0392b; background: #fffafa; }
-        .field-error { font-size: 12px; color: #c0392b; margin-top: 4px; font-weight: 600; }
-        .btn { display: block; width: 100%; padding: 12px; border: none; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; margin-bottom: 10px; text-decoration: none; }
+        .field-error { font-size: 14px; color: #c0392b; margin-top: 4px; font-weight: 600; }
+        .btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 6px; font-size: 17px; font-weight: 600; cursor: pointer; text-align: center; margin-bottom: 10px; text-decoration: none; }
         .btn-primary { background: #27ae60; color: #fff; }
         .btn-primary:hover { background: #219a52; }
         .btn-cancel { background: #e74c3c; color: #fff; }
         .btn-cancel:hover { background: #c0392b; }
-        .btn-link { background: none; color: #2c3e50; font-size: 13px; font-weight: 400; }
+        .btn-link { background: none; color: #2c3e50; font-size: 15px; font-weight: 400; }
         .btn-link:hover { text-decoration: underline; }
-        .error { background: #fdecea; color: #c0392b; padding: 10px 14px; border-radius: 6px; font-size: 13px; margin-bottom: 14px; }
-        .footer { width: 100%; text-align: center; padding: 14px; font-size: 11px; color: #999; }
+        .error { background: #fdecea; color: #c0392b; padding: 12px 16px; border-radius: 6px; font-size: 15px; margin-bottom: 14px; }
+        .footer { width: 100%; text-align: center; padding: 16px; font-size: 13px; color: #999; }
     </style>
 </head>
 <body>

@@ -114,3 +114,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass (functional)** – 3 of 3 options changed on both pages, and checkout works. Clicking the empty part of a box must be confirmed in the browser by the student (cannot be checked without a browser). |
 | **Screenshots** | CR-05-before.png, CR-05-after.png (Checkout page; for "after", click the empty right side of the "Credit Card" box and show it selected) |
 | **SRS/SDD impact** | None. |
+
+---
+
+## CR-06 – Secure card payment page is too small
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-06 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Make Payment (Debit/Credit Card and FPX Online Banking) |
+| **Reviewer comment** | The secure card payment page is too small. |
+| **Cause of the problem** | The card payment page has its own styles with small fixed sizes: the form area was limited to 460px wide, labels were 13px, inputs and text 14px, and hints 11px. On a laptop screen the form looked small and narrow. The FPX bank login page had the same problem (420px wide, 13px labels), so it was enlarged too, at the student's request, to keep both payment pages consistent. |
+| **What was changed** | **Before:** card page 460px wide, FPX page 420px wide, labels 13px, inputs 14–15px, buttons 15px. **After (both pages):** 640px wide, labels 15px, inputs 17px with more padding, buttons 17px, larger page headers (card 26px, FPX 28px), larger order summary text (16px), hints and footer 13px, and more padding inside the white box. Colours, layout and order of fields did not change. |
+| **Files changed** | `web/WEB-INF/jsp/customer/cardPayment.jsp`, `web/WEB-INF/jsp/customer/fpxPayment.jsp` (style section only) |
+| **How it was tested** | Opened the Credit Card payment page and the FPX (RHB Now) bank page for order #0028. Checked that both pages load and use the new sizes (640px width, 17px inputs and buttons). Completed an FPX payment to confirm the form still works. |
+| **Result** | **Pass (functional)** – both pages load with the new sizes and payment still works. Visual size to be confirmed with screenshots. |
+| **Screenshots** | CR-06-before-card.png, CR-06-after-card.png, CR-06-before-fpx.png, CR-06-after-fpx.png (take all at 100% browser zoom) |
+| **SRS/SDD impact** | SDD: update the card payment and FPX payment screen designs with the new screenshots. SRS: none. |
