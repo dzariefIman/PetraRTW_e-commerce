@@ -240,3 +240,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass (functional)**. Position and size to be confirmed with screenshots. |
 | **Screenshots** | CR-12-before.png, CR-12-after.png (Manage Product page, top part) |
 | **SRS/SDD impact** | SDD: update the Manage Product screen design. SRS: none. |
+
+---
+
+## CR-13 – Delete button on Manage Advertisement is small, with inconsistent size and placement
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-13 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Manage Advertisement (delete advertisement) |
+| **Reviewer comment** | Manage Advertisement: the delete button is small, with inconsistent size and placement. |
+| **Cause of the problem** | The advertisement buttons use the class names `btn-edit` and `btn-delete`. The same class names are also used for the small buttons in staff tables, and those small styles (with `!important`) come later in the CSS file, so they overrode the advertisement button size. As a result, Edit and Delete were smaller than Publish. Edit was not wrapped in a form like the other two, so its width was different. On published advertisements, Delete was the only button, so it stretched across the whole card, while on drafts it was one third wide. |
+| **What was changed** | **Before:** Edit and Delete smaller than Publish; different widths; Delete full-width on published cards but one third on drafts. **After:** new styles that apply only to advertisement cards. All buttons (Edit, Publish, Delete) now have the same size (13–16px text depending on screen width, same padding) and each takes one third of the card width. Delete is always the last button, on the right, on both draft and published cards. Colours and icons did not change. The delete confirmation box was not changed. |
+| **Files changed** | `web/salesAdmin/style.css` (3 new rules, used only by advertisement cards) |
+| **How it was tested** | Logged in as staff and opened Manage Advertisement with one draft and one published advertisement. Checked that the new styles are loaded, that the draft card shows Edit, Publish, Delete in that order, and that the published card shows Delete. Deleted an advertisement to confirm delete still works (2 → 1 advertisements). |
+| **Result** | **Pass (functional)**. Equal size and right-side placement to be confirmed with screenshots. |
+| **Screenshots** | CR-13-before.png, CR-13-after.png (Manage Advertisement page with a draft and a published advertisement) |
+| **SRS/SDD impact** | SDD: update the Manage Advertisement screen design. SRS: none. |

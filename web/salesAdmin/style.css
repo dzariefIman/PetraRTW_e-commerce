@@ -503,6 +503,10 @@ tr:hover{background:#f9f9f9}
 .action-btn:hover{opacity:0.85}
 .btn-publish{background:#2ecc71;color:#fff}
 .btn-publish:hover{background:#27ae60}
+/* Advertisement card buttons: all the same size, each one third wide, Delete always on the right */
+.promotion-card .promotion-actions{gap:8px !important;justify-content:flex-end}
+.promotion-card .promotion-actions > *{flex:0 0 calc((100% - 16px) / 3)}
+.promotion-card .promotion-actions .action-btn{width:100%;padding:clamp(8px,0.6vw,12px) !important;font-size:clamp(13px,0.9vw,16px) !important;border-radius:0.3rem !important}
 .btn-draft{background:#999;color:#fff}
 .btn-draft:hover{opacity:0.85}
 .upload-input{padding:6px}
