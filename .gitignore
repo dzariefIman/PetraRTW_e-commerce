@@ -1,19 +1,28 @@
+# NetBeans: build output and per-user settings
 build/
-nbproject/private/
+dist/
 nbbuild/
 nbdist/
+nbproject/private/
 nbactions.xml
 nb-configuration.xml
+
+# Compiled classes and packages
 *.class
 *.jar
 *.war
 *.ear
-.DS_Store
-Thumbs.db
+
+# Keep the Derby JDBC driver so the app runs without extra setup
+!web/WEB-INF/lib/derbyclient.jar
+
+# Runtime files
+derby.log
+*.log
 web/uploads/
 
-# Derby log (rewritten every time Derby starts)
-derby.log
-
-# Keep the Derby JDBC driver in the repo so the app runs without extra setup
-!web/WEB-INF/lib/derbyclient.jar
+# Other IDEs and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
