@@ -125,19 +125,39 @@ public class PaymentGatewayServlet extends HttpServlet {
             String cardholderName = req.getParameter("cardholder_name");
 
             boolean valid = false;
+            // Card payments: one message per wrong field, shown beside that field
+            java.util.Map<String, String> fieldErrors = new java.util.HashMap<String, String>();
             if ("FPX".equals(payment.getPaymentMethod())) {
                 valid = bank != null && !bank.isEmpty()
                         && fpxUser != null && !fpxUser.trim().isEmpty()
                         && fpxPass != null && !fpxPass.trim().isEmpty();
             } else {
-                valid = cardNumber != null && cardNumber.replaceAll("\\s", "").matches("\\d{16}")
-                        && expiry != null && expiry.matches("(0[1-9]|1[0-2])/\\d{2}")
-                        && cvv != null && cvv.matches("\\d{3}")
-                        && cardholderName != null && !cardholderName.trim().isEmpty();
+                String digits = cardNumber != null ? cardNumber.replaceAll("\\s", "") : "";
+                if (digits.isEmpty()) {
+                    fieldErrors.put("card_number", "Please enter your card number.");
+                } else if (!digits.matches("\\d{16}")) {
+                    fieldErrors.put("card_number", "Card number must be 16 digits.");
+                }
+                if (cardholderName == null || cardholderName.trim().isEmpty()) {
+                    fieldErrors.put("cardholder_name", "Please enter the cardholder name as shown on the card.");
+                }
+                if (expiry == null || expiry.trim().isEmpty()) {
+                    fieldErrors.put("expiry", "Please enter the expiry date.");
+                } else if (!expiry.trim().matches("(0[1-9]|1[0-2])/\\d{2}")) {
+                    fieldErrors.put("expiry", "Use the format MM/YY, for example 08/27.");
+                }
+                if (cvv == null || cvv.trim().isEmpty()) {
+                    fieldErrors.put("cvv", "Please enter the CVV.");
+                } else if (!cvv.trim().matches("\\d{3}")) {
+                    fieldErrors.put("cvv", "CVV must be 3 digits.");
+                }
+                valid = fieldErrors.isEmpty();
             }
 
             if (!valid) {
                 req.setAttribute("payment", payment);
+                req.setAttribute("order", orderDAO.findById(payment.getOrderId()));
+                req.setAttribute("fieldErrors", fieldErrors);
                 req.setAttribute("error", "Please fill in all required fields correctly.");
                 if ("FPX".equals(payment.getPaymentMethod())) {
                     req.getRequestDispatcher("/WEB-INF/jsp/customer/fpxPayment.jsp").forward(req, resp);
@@ -161,6 +181,7 @@ public class PaymentGatewayServlet extends HttpServlet {
             } else {
                 paymentDAO.updateStatus(paymentId, "FAILED", "E2_DECLINED", "Payment declined by gateway");
                 req.setAttribute("payment", payment);
+                req.setAttribute("order", orderDAO.findById(payment.getOrderId()));
                 req.setAttribute("error", "Payment was declined. Please try another card or method.");
                 if ("FPX".equals(payment.getPaymentMethod())) {
                     req.getRequestDispatcher("/WEB-INF/jsp/customer/fpxPayment.jsp").forward(req, resp);

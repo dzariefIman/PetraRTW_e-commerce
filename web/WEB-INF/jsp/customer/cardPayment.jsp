@@ -7,6 +7,16 @@
     String ctx = request.getContextPath();
     String method = payment != null ? payment.getPaymentMethod() : "";
     String cardLabel = "CREDIT".equals(method) ? "Credit Card" : "Debit Card";
+    java.util.Map<String, String> fieldErrors = (java.util.Map<String, String>) request.getAttribute("fieldErrors");
+    if (fieldErrors == null) fieldErrors = new java.util.HashMap<String, String>();
+%>
+<%!
+    // Keep what the customer typed after an error (HTML-escaped)
+    private String keep(javax.servlet.http.HttpServletRequest r, String name) {
+        String v = r.getParameter(name);
+        if (v == null) return "";
+        return v.replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;").replace(">", "&gt;");
+    }
 %>
 <!DOCTYPE html>
 <html lang="en">
@@ -35,6 +45,8 @@
         .form-row { display: flex; gap: 12px; }
         .form-row .form-group { flex: 1; }
         .hint { font-size: 11px; color: #999; margin-top: 4px; }
+        .form-group input.invalid { border-color: #c0392b; background: #fffafa; }
+        .field-error { font-size: 12px; color: #c0392b; margin-top: 4px; font-weight: 600; }
         .btn { display: block; width: 100%; padding: 12px; border: none; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; margin-bottom: 10px; text-decoration: none; }
         .btn-primary { background: #27ae60; color: #fff; }
         .btn-primary:hover { background: #219a52; }
@@ -66,23 +78,27 @@
 
                 <div class="form-group">
                     <label>Card Number</label>
-                    <input type="text" name="card_number" placeholder="1234 5678 9012 3456" maxlength="19" required autocomplete="cc-number">
+                    <input type="text" name="card_number" placeholder="1234 5678 9012 3456" maxlength="19" required autocomplete="cc-number" value="<%= keep(request, "card_number") %>"<%= fieldErrors.containsKey("card_number") ? " class=\"invalid\"" : "" %>>
+                    <% if (fieldErrors.containsKey("card_number")) { %><div class="field-error"><%= fieldErrors.get("card_number") %></div><% } %>
                     <div class="hint">Test: 4242 4242 4242 4242 (success) or 4000 0000 0000 0002 (decline)</div>
                 </div>
 
                 <div class="form-group">
                     <label>Cardholder Name</label>
-                    <input type="text" name="cardholder_name" placeholder="JOHN DOE" required autocomplete="cc-name">
+                    <input type="text" name="cardholder_name" placeholder="JOHN DOE" required autocomplete="cc-name" value="<%= keep(request, "cardholder_name") %>"<%= fieldErrors.containsKey("cardholder_name") ? " class=\"invalid\"" : "" %>>
+                    <% if (fieldErrors.containsKey("cardholder_name")) { %><div class="field-error"><%= fieldErrors.get("cardholder_name") %></div><% } %>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label>Expiry (MM/YY)</label>
-                        <input type="text" name="expiry" placeholder="MM/YY" maxlength="5" required autocomplete="cc-exp">
+                        <input type="text" name="expiry" placeholder="MM/YY" maxlength="5" required autocomplete="cc-exp" value="<%= keep(request, "expiry") %>"<%= fieldErrors.containsKey("expiry") ? " class=\"invalid\"" : "" %>>
+                        <% if (fieldErrors.containsKey("expiry")) { %><div class="field-error"><%= fieldErrors.get("expiry") %></div><% } %>
                     </div>
                     <div class="form-group">
                         <label>CVV</label>
-                        <input type="password" name="cvv" placeholder="***" maxlength="3" required autocomplete="cc-csc">
+                        <input type="password" name="cvv" placeholder="***" maxlength="3" required autocomplete="cc-csc"<%= fieldErrors.containsKey("cvv") ? " class=\"invalid\"" : "" %>>
+                        <% if (fieldErrors.containsKey("cvv")) { %><div class="field-error"><%= fieldErrors.get("cvv") %></div><% } %>
                         <div class="hint">3 digits on back of card</div>
                     </div>
                 </div>

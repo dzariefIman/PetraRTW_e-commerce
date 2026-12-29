@@ -60,3 +60,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass** (all 7 checks). |
 | **Screenshots** | CR-03-before.png (bank page shown after clicking Change Payment), CR-03-after.png (new Choose Payment Method page) |
 | **SRS/SDD impact** | **Yes.** SRS: update the "change payment method" alternative flow of Make Payment / View Purchase History. New steps: system shows the Choose Payment Method page → customer selects a method (and bank for FPX) → system voids the old payment, updates the order's payment method and creates a new payment → system shows the payment page for the chosen method. SDD: add the new screen "Choose Payment Method"; update the sequence diagram for changing payment method (PurchaseServlet now calls `OrderDAO.updatePaymentMethod`); add `updatePaymentMethod()` to OrderDAO in the class diagram. |
+
+---
+
+## CR-04 – Card payment form does not show which field is wrong
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-04 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Make Payment (Debit/Credit Card) |
+| **Reviewer comment** | The card payment form does not show which field is wrong. Add an error message beside each field. |
+| **Cause of the problem** | The server checked all four card fields (card number, cardholder name, expiry, CVV) in one combined condition. If any of them was wrong, it showed only one general message at the top: "Please fill in all required fields correctly." The page also cleared everything the customer had typed. In addition, the order number disappeared after an error, because the order details were not sent back to the page. |
+| **What was changed** | **Before:** one general message, no field highlighted, all fields cleared, order number blank. **After:** each field is checked separately, and a red message appears under the wrong field, with a red border on that field. Messages: "Please enter your card number." / "Card number must be 16 digits.", "Please enter the cardholder name as shown on the card.", "Please enter the expiry date." / "Use the format MM/YY, for example 08/27.", "Please enter the CVV." / "CVV must be 3 digits." The card number, name and expiry stay filled in after an error (CVV is cleared for security). The order number now shows after an error and after a declined payment. The validation rules themselves did not change. |
+| **Files changed** | `src/java/petra/controller/PaymentGatewayServlet.java`, `web/WEB-INF/jsp/customer/cardPayment.jsp` |
+| **How it was tested** | Reproduced first: card number "1234" and CVV "1" gave only the general message, and the order number was blank. After the fix (order #0018, Debit Card): 1. All four fields wrong → four separate messages, four red borders, order number #0018 shown, card number and expiry kept, CVV not kept. 2. All fields empty → four "Please enter…" messages. 3. Only the CVV wrong → only the CVV message; a name containing HTML characters was shown safely (escaped). 4. Valid card 4242 4242 4242 4242 → payment complete. |
+| **Result** | **Pass** (checks 1–3). Check 4 passed on the second try; the first try was randomly declined because of a separate bug found during testing (see EX-01). |
+| **Screenshots** | CR-04-before.png (card page with only the general message), CR-04-after.png (card page with messages under each field) |
+| **SRS/SDD impact** | SRS: the Make Payment exception flow "invalid card details" can now say "the system shows an error message beside each invalid field". SDD: update the card payment screen design. |
