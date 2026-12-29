@@ -186,3 +186,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass (functional)** – styles applied and registration works. Visual size and colour to be confirmed with screenshots. |
 | **Screenshots** | CR-09-before.png, CR-09-after.png (login page with the "Create account" link, and the Create Account pop-up open) |
 | **SRS/SDD impact** | SDD: update the Create Account screen design. SRS: none. |
+
+---
+
+## CR-10 – Login area and font are too small
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-10 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Login |
+| **Reviewer comment** | The login area and font are too small. |
+| **Cause of the problem** | The login box had its own small fixed sizes: it was limited to 360px wide, the "Login" title was 20px, and the role buttons, inputs, links and the Sign in button were all 14px. On a laptop screen the box looked small compared with the background. |
+| **What was changed** | **Before:** box 360px wide, title 20px, all text and inputs 14px. **After:** box 440px wide with more padding, title 28px, CUSTOMER/STAFF buttons 15px and larger, inputs 16px with more padding, Back link and Sign in button 16px, and error/success messages 15px. Colours and layout did not change. |
+| **Files changed** | `web/WEB-INF/jsp/login.jsp` (style section only) |
+| **How it was tested** | Opened the login page and checked that the new styles are applied. Logged in as a customer (dzariefIman) and as staff (dzariefAdmin), and tried a wrong password to check that the "Invalid credentials" message still appears. |
+| **Result** | **Pass (functional)** – both logins work and the error message still shows. Visual size to be confirmed with screenshots. |
+| **Screenshots** | CR-10-before.png, CR-10-after.png (login page at 100% browser zoom) |
+| **SRS/SDD impact** | SDD: update the Login screen design. SRS: none. |

@@ -13,21 +13,21 @@
     <style>
         body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background-color:#f7f5f0;font-family:system-ui,Segoe UI,Arial,sans-serif}
         body::before{content:"";position:fixed;inset:0;background-image:url('<%= request.getContextPath() %>/assets/login-bg.jpg');background-size:cover;background-position:center;opacity:0.65;z-index:-1;pointer-events:none;filter:brightness(.98)}
-        .login-box{width:100%;max-width:360px;padding:clamp(16px,2.5vw,24px);border-radius:8px;border:1px solid #eee;background:#fff;position:relative;z-index:1}
-        .login-box h2{margin:0 0 12px;font-size:20px;text-align:center;color:#333}
-        .msg{color:#a33;text-align:center;margin-top:8px;font-size:14px}
-        .msg-success{color:#3a3;text-align:center;margin-top:8px;font-size:14px}
-        .role-toggle{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
-        .role-btn{padding:8px 16px;border-radius:20px;border:1px solid #e6e6e6;background:#f7f7f7;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;color:#666;transition:all .12s}
+        .login-box{width:100%;max-width:440px;padding:clamp(24px,3vw,36px);border-radius:8px;border:1px solid #eee;background:#fff;position:relative;z-index:1}
+        .login-box h2{margin:0 0 18px;font-size:28px;text-align:center;color:#333}
+        .msg{color:#a33;text-align:center;margin-top:8px;font-size:15px}
+        .msg-success{color:#3a3;text-align:center;margin-top:8px;font-size:15px}
+        .role-toggle{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
+        .role-btn{padding:10px 22px;border-radius:20px;border:1px solid #e6e6e6;background:#f7f7f7;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;color:#666;transition:all .12s}
         .role-btn.active{background:#5a3913;color:#fff;border-color:#5a3913}
         .role-btn:hover{opacity:0.85}
-        .field{margin-bottom:12px}
-        .field input{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-family:inherit;font-size:14px;box-sizing:border-box}
+        .field{margin-bottom:14px}
+        .field input{width:100%;padding:13px 14px;border:1px solid #ddd;border-radius:6px;font-family:inherit;font-size:16px;box-sizing:border-box}
         .field input:focus{outline:none;border-color:#5a3913}
-        .actions{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:16px}
-        .link-btn{background:transparent;color:#5a3913;text-decoration:none;padding:8px 12px;border-radius:6px;border:1px solid transparent;font-size:14px;font-family:inherit;cursor:pointer}
+        .actions{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:20px}
+        .link-btn{background:transparent;color:#5a3913;text-decoration:none;padding:8px 12px;border-radius:6px;border:1px solid transparent;font-size:16px;font-family:inherit;cursor:pointer}
         .link-btn:hover{background:#f5f5f5}
-        .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 24px;border-radius:8px;border:none;font-weight:600;cursor:pointer;font-size:14px;font-family:inherit;text-decoration:none;background:#5a3913;color:#fff;transition:opacity .12s}
+        .btn{display:inline-flex;align-items:center;gap:6px;padding:12px 28px;border-radius:8px;border:none;font-weight:600;cursor:pointer;font-size:16px;font-family:inherit;text-decoration:none;background:#5a3913;color:#fff;transition:opacity .12s}
         .btn:hover{opacity:0.85}
         .small-link{display:block;text-align:center;margin-top:16px;color:#5a3913;font-weight:600;text-decoration:underline;cursor:pointer;font-size:16px}
         .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:9999}
