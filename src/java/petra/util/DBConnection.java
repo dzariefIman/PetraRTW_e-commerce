@@ -8,12 +8,10 @@ public class DBConnection {
 
     private static final String URL = "jdbc:derby://localhost:1527/petra";
 
-    private static final String[][] CREDENTIALS = {
-        {"petra", "petra"},
-        {"app", "app"},
-        {"petra", ""},
-        {"petra", "petra"},
-    };
+    // Always connect as petra: Derby stores tables in a schema named after the user,
+    // and schema.sql / seedData.sql are run as petra (tables live in schema PETRA).
+    private static final String USER = "petra";
+    private static final String PASSWORD = "petra";
 
     static {
         try {
@@ -24,14 +22,12 @@ public class DBConnection {
     }
 
     public static Connection getConnection() throws SQLException {
-        SQLException last = null;
-        for (String[] cred : CREDENTIALS) {
-            try {
-                return DriverManager.getConnection(URL, cred[0], cred[1]);
-            } catch (SQLException e) {
-                last = e;
-            }
+        try {
+            return DriverManager.getConnection(URL, USER, PASSWORD);
+        } catch (SQLException e) {
+            throw new SQLException("Cannot connect to Derby at " + URL + " as user '" + USER
+                    + "'. Is the Java DB server running, and was the database created with user petra / password petra? "
+                    + "Cause: " + e.getMessage(), e.getSQLState(), e);
         }
-        throw new SQLException("Cannot connect to Derby at " + URL + ". Last error: " + last.getMessage(), last);
     }
 }
