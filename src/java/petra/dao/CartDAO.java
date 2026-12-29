@@ -76,6 +76,35 @@ public class CartDAO {
         }
     }
 
+    public Cart findById(int cartId, int custId) throws SQLException {
+        String sql = "SELECT c.cart_id, c.cust_id, c.product_id, c.size, c.quantity, "
+                   + "p.product_title, p.product_price, p.product_image, "
+                   + "p.size_s, p.size_m, p.size_l, p.size_xl "
+                   + "FROM cart c "
+                   + "JOIN products p ON c.product_id = p.product_id "
+                   + "WHERE c.cart_id = ? AND c.cust_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, cartId);
+            ps.setInt(2, custId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return mapRow(rs);
+            }
+        }
+        return null;
+    }
+
+    public void updateSizeAndQuantity(int cartId, String size, int quantity) throws SQLException {
+        String sql = "UPDATE cart SET size = ?, quantity = ? WHERE cart_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, size);
+            ps.setInt(2, quantity);
+            ps.setInt(3, cartId);
+            ps.executeUpdate();
+        }
+    }
+
     public void removeItem(int cartId) throws SQLException {
         String sql = "DELETE FROM cart WHERE cart_id = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -137,6 +166,7 @@ public class CartDAO {
         else if ("L".equals(sz)) stock = rs.getInt("size_l");
         else if ("XL".equals(sz)) stock = rs.getInt("size_xl");
         item.setStock(stock);
+        item.setSizeStock(rs.getInt("size_s"), rs.getInt("size_m"), rs.getInt("size_l"), rs.getInt("size_xl"));
         return item;
     }
 }

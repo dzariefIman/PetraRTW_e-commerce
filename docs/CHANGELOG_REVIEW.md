@@ -150,3 +150,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass (functional)**. The OK/Cancel box itself appears in the browser and should be shown in the AFTER screenshot. |
 | **Screenshots** | CR-07-before.png (cart before clicking Remove), CR-07-after.png (confirmation box shown after clicking Remove) |
 | **SRS/SDD impact** | SRS: add a step to the Manage Cart "remove item" flow: "System asks the customer to confirm the removal. If the customer cancels, the item stays in the cart." SDD: none. |
+
+---
+
+## CR-08 – Only quantity can be edited in the cart, not size
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-08 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Manage Cart (edit item) |
+| **Reviewer comment** | Only quantity can be edited, not size. Allow size editing, and check stock if it is tracked by size. |
+| **Cause of the problem** | The cart page showed the size as plain text ("Size: M"), and the system only had an "update quantity" action for cart items. To change size, the customer had to remove the item and add it again from the product page. Stock **is** tracked by size in the database (columns `size_s`, `size_m`, `size_l`, `size_xl` in PRODUCTS), so a size change must check the stock of the new size. |
+| **What was changed** | **Before:** size shown as text; only quantity could be changed. **After:** each cart item has a **Size** dropdown (S, M, L, XL). Each option shows how many are left, for example "L (10 left)"; sizes with no stock show "(out of stock)" and cannot be selected. Choosing a size saves it at once. The system checks the stock of the new size again: if it is out of stock, the size is not changed and an error is shown. If the quantity is more than the stock of the new size, the quantity is reduced to the available stock and the customer is told. If the same product in the new size is already in the cart, the two lines are combined into one. A green or red message at the top of the cart explains what happened. A customer can only change items in their own cart. No database change was needed (the CART table already has a `size` column). |
+| **Files changed** | `src/java/petra/controller/CartServlet.java` (new `change_size` action), `src/java/petra/dao/CartDAO.java` (new `findById`, `updateSizeAndQuantity`; stock of all sizes is now read), `src/java/petra/model/Cart.java` (stock of each size), `web/WEB-INF/jsp/customer/cart.jsp` (dropdown and messages), `web/customer/style.css` (dropdown style) |
+| **How it was tested** | Test product "Dark Olive" (stock S=1, M=8, L=10, XL=5) and "Ophelia" (L=0). 1. Dropdown shows all sizes with the correct stock. 2. M → L: size changed, quantity kept, success message. 3. Quantity 3 in M → S (only 1 in stock): quantity reduced to 1, message "Quantity set to 1 because only 1 is in stock." 4. S → L when L is already in the cart: combined into one line with quantity 2, message shown. 5. Ophelia: L shows "(out of stock)" and is disabled; a forced change to L was rejected with "Size L of Ophelia Kurung Pahang is out of stock. Please choose another size." and nothing changed. 6. Another customer tried to change this cart line: nothing changed. 7. Checkout page still loads. |
+| **Result** | **Pass** (all 7 checks). |
+| **Screenshots** | CR-08-before.png (cart with "Size: M" as text), CR-08-after.png (cart with the size dropdown open, and a message after changing size) |
+| **SRS/SDD impact** | **Yes.** SRS: add "change size" to the Manage Cart use case, with the stock check rules above (out of stock → error; quantity reduced to stock; same size already in cart → combined). SDD: add `findById()` and `updateSizeAndQuantity()` to CartDAO and `getStockForSize()` to Cart in the class diagram; add a sequence diagram or update the Manage Cart one for "change size"; update the cart screen design. |

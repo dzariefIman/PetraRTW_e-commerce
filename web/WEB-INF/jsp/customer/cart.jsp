@@ -24,12 +24,46 @@
     BigDecimal total = subtotal.add(shipping);
 
     String ctx = request.getContextPath();
+
+    // One-time messages from changing size (set by CartServlet)
+    String cartPageMsg = (String) session.getAttribute("cartPageMsg");
+    String cartPageError = (String) session.getAttribute("cartPageError");
+    session.removeAttribute("cartPageMsg");
+    session.removeAttribute("cartPageError");
+%>
+<%!
+    // Size dropdown for one cart line. Sizes with no stock cannot be chosen.
+    private String sizeSelect(String ctx, Cart item) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("<form action=\"").append(ctx).append("/cart\" method=\"post\" class=\"cart-size-form\">");
+        sb.append("<input type=\"hidden\" name=\"action\" value=\"change_size\">");
+        sb.append("<input type=\"hidden\" name=\"cartId\" value=\"").append(item.getCartId()).append("\">");
+        sb.append("<label class=\"cart-item-meta\" for=\"size").append(item.getCartId()).append("\">Size:</label>");
+        sb.append("<select name=\"size\" id=\"size").append(item.getCartId()).append("\" class=\"cart-size-select\" onchange=\"this.form.submit()\">");
+        for (String sz : new String[]{"S", "M", "L", "XL"}) {
+            int st = item.getStockForSize(sz);
+            boolean current = sz.equals(item.getSize());
+            sb.append("<option value=\"").append(sz).append("\"");
+            if (current) sb.append(" selected");
+            if (st <= 0 && !current) sb.append(" disabled");
+            sb.append(">").append(sz).append(st > 0 ? " (" + st + " left)" : " (out of stock)").append("</option>");
+        }
+        sb.append("</select></form>");
+        return sb.toString();
+    }
 %>
 <jsp:include page="/WEB-INF/jsp/customer/_header.jsp" />
 
 <div class="page-header">
     <h1>Shopping Cart</h1>
 </div>
+
+<% if (cartPageMsg != null) { %>
+    <div class="msg msg-success"><%= cartPageMsg %></div>
+<% } %>
+<% if (cartPageError != null) { %>
+    <div class="msg msg-error"><%= cartPageError %></div>
+<% } %>
 
 <% if (cartItems.isEmpty()) { %>
     <div class="empty-state">
@@ -59,7 +93,7 @@
                             <div class="cart-item-title"><%= item.getTitle() %></div>
                             <div class="cart-item-price">RM <%= String.format("%.2f", item.getPrice()) %></div>
                             <% if (item.getSize() != null && !item.getSize().isEmpty()) { %>
-                                <div class="cart-item-meta">Size: <%= item.getSize() %></div>
+                                <%= sizeSelect(ctx, item) %>
                             <% } %>
                             <div class="cart-item-meta">Stock: <%= item.getStock() %> available</div>
                             <div class="cart-item-actions">
@@ -96,7 +130,7 @@
                                 <div class="cart-item-title"><%= item.getTitle() %></div>
                                 <div class="cart-item-price">RM <%= String.format("%.2f", item.getPrice()) %></div>
                                 <% if (item.getSize() != null && !item.getSize().isEmpty()) { %>
-                                    <div class="cart-item-meta">Size: <%= item.getSize() %></div>
+                                    <%= sizeSelect(ctx, item) %>
                                 <% } %>
                                 <div class="cart-item-meta">Qty: <%= item.getQuantity() %></div>
                                 <a href="<%= ctx %>/cart?action=remove&cartId=<%= item.getCartId() %>" class="cart-item-remove" onclick="return confirm('Remove <%= item.getTitle() != null ? item.getTitle().replace("\\", "").replace("'", "\\'").replace("\"", "") : "this item" %> (size <%= item.getSize() %>) from your cart?');">Remove</a>

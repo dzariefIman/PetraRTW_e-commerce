@@ -110,6 +110,32 @@ public class CartServlet extends HttpServlet {
                         cartDAO.updateQuantity(cartId, qty);
                     }
                 }
+            } else if ("change_size".equals(action)) {
+                int cartId = parseInt(req.getParameter("cartId"));
+                String newSize = req.getParameter("size");
+                boolean validSize = "S".equals(newSize) || "M".equals(newSize) || "L".equals(newSize) || "XL".equals(newSize);
+                Cart item = cartId > 0 ? cartDAO.findById(cartId, custId) : null;
+                if (item != null && validSize && !newSize.equals(item.getSize())) {
+                    int available = item.getStockForSize(newSize);
+                    if (available <= 0) {
+                        session.setAttribute("cartPageError", "Size " + newSize + " of " + item.getTitle() + " is out of stock. Please choose another size.");
+                    } else {
+                        Cart sameSize = cartDAO.findExisting(custId, item.getProductId(), newSize);
+                        int wanted = item.getQuantity() + (sameSize != null ? sameSize.getQuantity() : 0);
+                        int newQty = Math.min(wanted, available);
+                        if (sameSize != null) {
+                            // This size is already in the cart: combine the two lines into one
+                            cartDAO.updateQuantity(sameSize.getCartId(), newQty);
+                            cartDAO.removeItem(cartId);
+                        } else {
+                            cartDAO.updateSizeAndQuantity(cartId, newSize, newQty);
+                        }
+                        String msg = "Size of " + item.getTitle() + " changed to " + newSize + ".";
+                        if (sameSize != null) msg += " It was already in your cart in this size, so the quantities were combined.";
+                        if (newQty < wanted) msg += " Quantity set to " + newQty + " because only " + available + (available == 1 ? " is" : " are") + " in stock.";
+                        session.setAttribute("cartPageMsg", msg);
+                    }
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();

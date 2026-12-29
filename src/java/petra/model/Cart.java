@@ -33,6 +33,16 @@ public class Cart {
     public void setQuantity(int quantity) { this.quantity = quantity; }
     public int getStock() { return stock; }
     public void setStock(int stock) { this.stock = stock; }
+    // Stock of every size of this product, so the cart can offer a size change
+    private int stockS, stockM, stockL, stockXL;
+    public void setSizeStock(int s, int m, int l, int xl) { stockS = s; stockM = m; stockL = l; stockXL = xl; }
+    public int getStockForSize(String sz) {
+        if ("S".equals(sz)) return stockS;
+        if ("M".equals(sz)) return stockM;
+        if ("L".equals(sz)) return stockL;
+        if ("XL".equals(sz)) return stockXL;
+        return 0;
+    }
     public boolean isOutOfStock() { return stock <= 0; }
     public boolean exceedsStock() { return quantity > stock; }
     public BigDecimal getSubtotal() { return price.multiply(BigDecimal.valueOf(quantity)); }
