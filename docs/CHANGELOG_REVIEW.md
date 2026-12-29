@@ -204,3 +204,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass (functional)** – both logins work and the error message still shows. Visual size to be confirmed with screenshots. |
 | **Screenshots** | CR-10-before.png, CR-10-after.png (login page at 100% browser zoom) |
 | **SRS/SDD impact** | SDD: update the Login screen design. SRS: none. |
+
+---
+
+## CR-11 – "Browse All Collections" looks like a search button
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-11 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Browse Product |
+| **Reviewer comment** | "Browse All Collections" looks like a search button. Make it look like a navigation button. |
+| **Cause of the problem** | The link had a thin grey border, a transparent background and small grey capital letters (0.78vw, about 10px on a laptop). It sits in a column layout, which stretched it across the whole width of the side panel. Together this made it look like a search box or search button, not a link to another page. |
+| **What was changed** | **Before:** full-width box with a thin grey border, transparent background, small grey text. **After:** a compact solid brown button (#5a3913, the system's main colour) with white bold text and an arrow ("BROWSE ALL COLLECTIONS →"). It matches the existing "← BACK" button on the collection page. The text size is now 13–16px depending on screen width, instead of about 10px. It still opens the same collection page. |
+| **Files changed** | `web/WEB-INF/jsp/customer/home.jsp` |
+| **How it was tested** | Opened the home page as a customer. Checked that both collection rows (Petra Essential, Petra Lebaran 26) use the new button style and that no old style remains. Opened both links and checked that the collection pages load. |
+| **Result** | **Pass (functional)** – 2 of 2 buttons changed and both links work. Appearance to be confirmed with screenshots. |
+| **Screenshots** | CR-11-before.png, CR-11-after.png (home page, left side of a collection row) |
+| **SRS/SDD impact** | SDD: update the Browse Product (home page) screen design. SRS: none. |

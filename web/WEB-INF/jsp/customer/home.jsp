@@ -26,7 +26,7 @@
                 <a href="<%= ctx %>/home?group=<%= java.net.URLEncoder.encode(groupName, "UTF-8") %>" style="text-decoration:none;color:inherit;display:block;margin-bottom:1vw">
                     <h1 style="margin:0;font-size:2.2vw;line-height:1.1"><%= groupName %></h1>
                 </a>
-                <a href="<%= ctx %>/home?group=<%= java.net.URLEncoder.encode(groupName, "UTF-8") %>" style="display:inline-block;padding:0.75vw 1.6vw;border:1px solid #9f9f9f;background:transparent;color:#5a5a5a;text-decoration:none;font-size:0.78vw;letter-spacing:0.12vw;text-transform:uppercase;white-space:nowrap">Browse All Collections</a>
+                <a href="<%= ctx %>/home?group=<%= java.net.URLEncoder.encode(groupName, "UTF-8") %>" style="display:inline-flex;align-items:center;gap:0.5em;align-self:flex-start;padding:clamp(8px,0.7vw,12px) clamp(14px,1.3vw,22px);background:#5a3913;color:#fff;border-radius:0.375rem;text-decoration:none;font-weight:600;font-size:clamp(13px,0.95vw,16px);letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap">Browse All Collections &rarr;</a>
             </aside>
             <div style="flex:0 0 71%;max-width:71%;overflow:hidden">
                 <div class="group-strip" style="display:flex;align-items:flex-start;gap:1.5%;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:0.3vw">
