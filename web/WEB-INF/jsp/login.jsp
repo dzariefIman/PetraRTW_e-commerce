@@ -29,11 +29,15 @@
         .link-btn:hover{background:#f5f5f5}
         .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 24px;border-radius:8px;border:none;font-weight:600;cursor:pointer;font-size:14px;font-family:inherit;text-decoration:none;background:#5a3913;color:#fff;transition:opacity .12s}
         .btn:hover{opacity:0.85}
-        .small-link{display:block;text-align:center;margin-top:14px;color:#999;cursor:pointer;font-size:14px}
+        .small-link{display:block;text-align:center;margin-top:16px;color:#5a3913;font-weight:600;text-decoration:underline;cursor:pointer;font-size:16px}
         .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:9999}
         .modal.open{display:flex}
-        .modal-box{background:#fff;padding:18px;border-radius:8px;width:90%;max-width:320px;border:1px solid #eee;z-index:10000}
-        .modal-box h3{margin:0 0 12px;text-align:center;color:#333}
+        .modal-box{background:#fff;padding:28px 32px;border-radius:8px;width:90%;max-width:460px;max-height:90vh;overflow-y:auto;box-sizing:border-box;border:1px solid #eee;z-index:10000}
+        .modal-box h3{margin:0 0 18px;text-align:center;color:#333;font-size:24px}
+        .modal-box .field{margin-bottom:14px}
+        .modal-box .field input{padding:13px 14px;font-size:16px}
+        .modal-box .btn{padding:12px 28px;font-size:16px}
+        .modal-box .link-btn{font-size:16px}
     </style>
 </head>
 <body>

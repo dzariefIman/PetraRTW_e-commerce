@@ -168,3 +168,21 @@ Changes made: 29 Dec 2026
 | **Result** | **Pass** (all 7 checks). |
 | **Screenshots** | CR-08-before.png (cart with "Size: M" as text), CR-08-after.png (cart with the size dropdown open, and a message after changing size) |
 | **SRS/SDD impact** | **Yes.** SRS: add "change size" to the Manage Cart use case, with the stock check rules above (out of stock → error; quantity reduced to stock; same size already in cart → combined). SDD: add `findById()` and `updateSizeAndQuantity()` to CartDAO and `getStockForSize()` to Cart in the class diagram; add a sequence diagram or update the Manage Cart one for "change size"; update the cart screen design. |
+
+---
+
+## CR-09 – Create Account form is too small, and "Create account" text is almost transparent
+
+| Item | Details |
+|---|---|
+| **Change ID** | CR-09 |
+| **Date** | 29 Dec 2026 |
+| **Use case** | Create Account (Register) |
+| **Reviewer comment** | The Create Account form is too small, and the "Create account" text is almost transparent. |
+| **Cause of the problem** | The Create Account pop-up was limited to 320px wide with 14px text and inputs. The "Create account." link under the login form used a light grey colour (#999) at 14px, so it looked faded and did not look like a link. |
+| **What was changed** | **Before:** pop-up 320px wide, 14px inputs and buttons, title in the default small size; "Create account." in light grey. **After:** pop-up 460px wide with more padding, a 24px title, 16px inputs with more padding, and 16px buttons. On short screens the pop-up scrolls instead of being cut off. The "Create account." link is now in the system's brown colour (#5a3913), bold, underlined and 16px, so it is clearly visible and looks clickable. |
+| **Files changed** | `web/WEB-INF/jsp/login.jsp` (style section only) |
+| **How it was tested** | Opened the login page and checked that the new styles are applied. Registered a new customer account ("friend2") through the form and logged in with it, to confirm registration still works. |
+| **Result** | **Pass (functional)** – styles applied and registration works. Visual size and colour to be confirmed with screenshots. |
+| **Screenshots** | CR-09-before.png, CR-09-after.png (login page with the "Create account" link, and the Create Account pop-up open) |
+| **SRS/SDD impact** | SDD: update the Create Account screen design. SRS: none. |
