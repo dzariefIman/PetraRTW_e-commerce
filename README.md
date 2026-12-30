@@ -60,6 +60,8 @@ git clone https://github.com/dzariefIman/PetraRTW_e-commerce.git
 
 The scripts are in the project root. For each one: open it (**File → Open File…**), choose the `petra` connection in the editor toolbar, and click **Run SQL** (Ctrl+Shift+E).
 
+> **Check the Connection dropdown before every Run.** It must say `jdbc:derby://localhost:1527/petra [petra on PETRA]`. NetBeans often picks `jdbc:derby://localhost:1527/sample [app on APP]` by default. If you run the scripts there, the tables go into the wrong database and login shows `Table/View 'CUSTOMERS' does not exist`.
+
 | Order | File | When |
 |---|---|---|
 | 1 | `resetDB.sql` | **Only if the tables already exist** (e.g. you set this up before). It drops all tables. On a brand-new database, skip it. |
@@ -67,6 +69,8 @@ The scripts are in the project root. For each one: open it (**File → Open File
 | 3 | `seedData.sql` | Always. Adds the demo data and resets the ID counters. |
 
 After this you have 1 staff account, 6 customers, 11 products, 1 advertisement, 2 orders and 3 payments.
+
+**Check it worked:** in **Services**, right-click the `petra` connection → **Refresh**, then expand it → **PETRA → Tables**. You should see 10 tables (ADVERTISEMENTS, CART, CUSTOMERS, ...). If **PETRA** is missing or has no tables, see the Troubleshooting row for `Table/View 'CUSTOMERS' does not exist`.
 
 <details>
 <summary>Command-line alternative (Derby <code>ij</code>)</summary>
@@ -147,7 +151,7 @@ docs/           Diagrams and the peer review change log
 |---|---|
 | `The statement was aborted because it would have caused a duplicate key value` when registering, paying or adding a product | Your database was loaded with an old `seedData.sql`. Get the latest project, then run `resetDB.sql`, `schema.sql`, `seedData.sql` again. |
 | `Cannot connect to Derby at jdbc:derby://localhost:1527/petra` | Start the server (**Java DB → Start Server**). Check the database is named `petra` with user `petra` / password `petra`, and that nothing else uses port 1527. |
-| `Table/View 'CUSTOMERS' does not exist` | The scripts were run as a different user, so the tables are in the wrong schema. Connect as `petra` and run the scripts again (step 4.2). |
+| `Table/View 'CUSTOMERS' does not exist` (on the login page) | The app reached the `petra` database, but the tables are not in schema `PETRA`. Usually the scripts were run on the `sample [app on APP]` connection, or on a `petra` connection whose schema is `APP`. Easiest fix: run the scripts with the `ij` command-line steps in 4.2. They always connect as `petra`, so the tables land in schema `PETRA`. Or in NetBeans, open `schema.sql` and `seedData.sql` again and run them with `jdbc:derby://localhost:1527/petra [petra on PETRA]` selected in the Connection dropdown. |
 | `Table/View 'X' already exists` when running `schema.sql` | Run `resetDB.sql` first. |
 | `'DROP TABLE' cannot be performed on 'X' because it does not exist` | You ran `resetDB.sql` on a new database. Ignore it and continue with `schema.sql`. |
 | `Derby driver not found` | `web/WEB-INF/lib/derbyclient.jar` is missing. Copy it from `C:\Program Files\glassfish-4.1.1\javadb\lib\`, then **Clean and Build**. |
